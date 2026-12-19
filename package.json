@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tailwindcss -i ./styles.input.css -o ./styles.css --minify"
+    "build": "tailwindcss -i ./styles.input.css -o ./styles.css --minify && node scripts/build-static.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.1.18",
