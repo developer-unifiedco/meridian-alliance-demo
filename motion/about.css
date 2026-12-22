@@ -1,0 +1,165 @@
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("assets/motion/range/source-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+#about {
+  overflow: clip;
+  background: white;
+  color: #020a0a;
+  scroll-margin-top: var(--motion-header);
+  font-family: "Source Sans Pro", Arial, sans-serif;
+}
+.about-masks { position: absolute; pointer-events: none; }
+.about-story {
+  width: min(100%, 2000px);
+  margin-inline: auto;
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  padding-block: min(4.6vw, 92px) 32px;
+}
+.about-copy {
+  width: 40.95cqw;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.about-copy h2 {
+  margin-bottom: 1.35cqw;
+  font-size: 3.6cqw;
+  font-weight: 900;
+  line-height: 1.28;
+  letter-spacing: -.035em;
+}
+.about-copy p { font-size: max(16px, 1.4cqw); line-height: 1.465; text-wrap: pretty; }
+
+.about-photo { position: absolute; isolation: isolate; }
+.about-photo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--accent);
+  clip-path: var(--back);
+}
+.about-photo > img { width: 100%; height: 100%; object-fit: cover; clip-path: var(--mask); }
+.about-dubai {
+  top: 19.1cqw;
+  left: 2.3cqw;
+  width: 19.5cqw;
+  aspect-ratio: 1.5;
+  rotate: 4.47deg;
+  --accent: #ef579b;
+  --mask: url(#about-mask-a);
+  --back: url(#about-accent-b);
+}
+.about-dubai::before { inset: 7% -1% -7% 1%; rotate: -3deg; }
+.about-cacao {
+  top: 9.1cqw;
+  left: 75.4cqw;
+  width: 20.5cqw;
+  aspect-ratio: 205 / 132;
+  rotate: -11.63deg;
+  --accent: #f2bf00;
+  --mask: url(#about-mask-b);
+  --back: url(#about-accent-a);
+}
+.about-cacao::before { inset: 5% -1% -9% 1%; rotate: 5deg; }
+.about-jellies {
+  bottom: calc(32px + 5.5cqw);
+  left: -1.1cqw;
+  width: 26.5cqw;
+  aspect-ratio: 265 / 187;
+  rotate: .8deg;
+  --accent: #945caf;
+  --mask: url(#about-mask-c);
+  --back: url(#about-accent-c);
+}
+.about-jellies::before { inset: -3% -2% -5% 1%; rotate: -1deg; }
+.about-chocolate {
+  position: relative;
+  width: 34cqw;
+  margin: 5.6cqw 0 2.65cqw 34.2cqw;
+  aspect-ratio: 340 / 225;
+  rotate: -.5deg;
+  --accent: #f2bf00;
+  --mask: url(#about-mask-d);
+  --back: url(#about-accent-a);
+}
+.about-chocolate::before { inset: -4% 1% 6% 1%; rotate: 1deg; }
+.about-wafers {
+  bottom: calc(32px + 10cqw);
+  left: 75cqw;
+  width: 25cqw;
+  aspect-ratio: 250 / 188;
+  rotate: 1.8deg;
+  --accent: #abc738;
+  --mask: url(#about-mask-e);
+  --back: url(#about-accent-b);
+}
+.about-wafers::before { inset: 4% -1% -8% 1%; rotate: -3deg; }
+.about-stamp {
+  position: absolute;
+  top: -14%;
+  right: -11%;
+  width: 31%;
+  rotate: 17deg;
+  color: #171918;
+}
+.about-stamp svg { width: 100%; overflow: visible; }
+.about-stamp text { font-size: 24px; font-weight: 900; letter-spacing: .6px; fill: currentColor; }
+.about-stamp img { position: absolute; width: 48%; left: 26%; top: 37%; }
+.about-catalogue {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  width: fit-content;
+  min-height: 50px;
+  align-items: center;
+  margin-inline: auto;
+  padding: 12px 27px;
+  color: var(--color-navy);
+  font-size: clamp(16px, 1.05cqw, 21px);
+  font-weight: 900;
+  border-radius: 999px;
+  transition: color 160ms ease;
+}
+.about-catalogue::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: var(--color-gold);
+  mask: url("assets/motion/range/shape.svg") center / 100% 100% no-repeat;
+  transition: transform .25s ease, background-color 160ms ease;
+}
+.about-catalogue .icon { width: 18px; height: 18px; }
+.about-catalogue:focus-visible { outline: 3px solid var(--color-navy); outline-offset: 4px; }
+@media (hover: hover) {
+  .about-catalogue:hover { color: white; }
+  .about-catalogue:hover::before { background-color: var(--color-navy); transform: scale(1.045); }
+}
+.about-catalogue:active::before { transform: scale(.97); }
+
+@media (max-width: 991px) {
+  .about-story {
+    padding: 60px 5vw 36px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "copy copy" "city cacao" "pour pour" "jelly wafer" "link link";
+    gap: 5vw 6vw;
+    align-items: center;
+  }
+  .about-copy { grid-area: copy; width: min(100%, 680px); margin-bottom: 12px; }
+  .about-copy h2 { font-size: clamp(38px, 8vw, 62px); line-height: 1.08; margin-bottom: 22px; }
+  .about-copy p { font-size: clamp(17px, 2.9vw, 22px); line-height: 1.45; }
+  .about-photo { position: relative; inset: auto; margin: 0; width: 100%; }
+  .about-dubai { grid-area: city; margin-top: 8vw; }
+  .about-cacao { grid-area: cacao; }
+  .about-jellies { grid-area: jelly; }
+  .about-wafers { grid-area: wafer; margin-bottom: 6vw; }
+  .about-chocolate { grid-area: pour; width: 80%; justify-self: center; margin-block: 5vw 0; }
+  .about-catalogue { grid-area: link; margin-top: 10px; }
+}

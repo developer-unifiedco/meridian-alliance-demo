@@ -192,7 +192,6 @@
     const count = document.querySelector('#quote-count');
     count.textContent = quantity;
     count.hidden = !quantity;
-    document.querySelector('#dock-quote-count').textContent = quantity;
     document.querySelectorAll('.quote-trigger').forEach(button => {
       button.setAttribute('aria-label', `Quote list, ${quantity} ${quantity === 1 ? 'case' : 'cases'}`);
     });

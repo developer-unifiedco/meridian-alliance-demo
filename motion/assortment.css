@@ -1,0 +1,183 @@
+#wholesale, #assortment { scroll-margin-top: var(--motion-header); }
+.assortment-stage {
+  --edge: var(--topas-edge);
+  position: relative;
+  isolation: isolate;
+  height: calc(100svh - var(--motion-header));
+  overflow: clip;
+  color: var(--topas-cream);
+  background: var(--topas-navy);
+  padding: clamp(18px,4svh,48px) var(--edge) var(--edge);
+  font: 600 clamp(14px,.5vw + 10px,17px)/1.25 "Source Sans Pro",sans-serif;
+}
+.assembly-view { position: absolute; inset: 0; pointer-events: none; }
+.assembly-view canvas { display: block; width: 100%; height: 100%; }
+.assembly-intro { position: relative; }
+.assembly-intro p, .assembly-finale p {
+  font: 700 clamp(11px,.55vw + 8px,15px)/1.25 var(--topas-title-font);
+  font-stretch: 125%;
+  text-transform: uppercase;
+  color: var(--topas-yellow);
+}
+.assembly-intro h2 {
+  margin-top: 14px;
+  font: 800 min(5.4vw,10svh,96px)/.92 var(--topas-title-font);
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.assembly-steps {
+  position: absolute;
+  left: var(--edge);
+  bottom: calc(var(--edge) + 26px);
+  display: grid;
+  gap: 6px;
+  transition: opacity .3s ease, visibility .3s;
+}
+.assembly-steps button {
+  display: grid;
+  grid-template-columns: clamp(36px,3.6vw,60px) auto;
+  align-items: baseline;
+  text-align: left;
+  opacity: .53;
+  transition: opacity .4s, transform .5s var(--topas-ease);
+}
+.assembly-steps button.is-done { opacity: .72; }
+.assembly-steps button:is([aria-current],:hover,:focus-visible) { opacity: 1; transform: translateX(10px); }
+.assembly-num { font: 800 clamp(14px,1vw + 6px,20px)/1 var(--topas-condensed); color: var(--topas-yellow); }
+.assembly-name { font: 800 min(3.1vw,6.4svh,54px)/1 var(--topas-condensed); text-transform: uppercase; }
+.assembly-desc {
+  grid-column: 2;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height .5s var(--topas-ease), opacity .4s;
+}
+.assembly-steps [aria-current] .assembly-desc { max-height: 2em; opacity: 1; }
+.assembly-result, .assembly-finale, .assembly-quote {
+  position: absolute;
+  right: var(--edge);
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  text-align: right;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px);
+  transition: opacity .5s, visibility .5s, transform .5s var(--topas-ease);
+}
+.assembly-result { bottom: calc(var(--edge) + 28px); }
+.assembly-finale { top: clamp(18px,4svh,48px); }
+.assembly-quote { bottom: calc(var(--edge) + 32px); }
+.assembly-result strong, .assembly-finale strong {
+  font: 800 clamp(42px,5.3vw,96px)/.95 var(--topas-condensed);
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  transform-origin: bottom left;
+}
+.assembly-finale strong { transform: rotate(3deg); }
+.assembly-quote button {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  border-radius: 40px;
+  padding: 14px 23px;
+  color: var(--topas-navy);
+  background: var(--topas-yellow);
+  font: 800 clamp(12px,1vw,16px)/1.25 var(--topas-title-font);
+  text-transform: uppercase;
+  transition: transform .18s ease, background-color .18s ease;
+}
+.assembly-quote button:hover { background: var(--topas-cream); transform: translateY(-2px); }
+.assembly-quote button:active { transform: scale(.97); }
+.assembly-quote svg { width: 20px; height: 20px; }
+[data-complete] .assembly-steps { opacity: 0; visibility: hidden; }
+[data-result] .assembly-result, [data-finale] .assembly-finale, [data-complete] .assembly-quote,
+[data-still] .assembly-quote { opacity: 1; visibility: visible; transform: none; }
+.assembly-progress {
+  position: absolute;
+  left: var(--edge);
+  right: max(var(--edge), 80px);
+  bottom: var(--edge);
+  height: 4px;
+  border-radius: 4px;
+  background: rgb(239 239 227 / .25);
+  overflow: hidden;
+}
+.assembly-progress span { display: block; height: 100%; background: var(--topas-yellow); transform-origin: left; transform: scaleX(0); }
+.assortment-stage :focus-visible { outline: 3px solid var(--topas-cream); outline-offset: 4px; }
+.assembly-skip { position: absolute; right: var(--edge); top: 20px; background: var(--topas-navy); padding: 12px; }
+.assembly-skip:not(:focus-visible) { clip-path: inset(50%); pointer-events: none; }
+[data-still] :is(.assembly-progress,.assembly-steps,.assembly-finale,.assembly-result) { display: none; }
+[data-still] .assembly-view { background: url("assets/motion/assortment.webp") center / contain no-repeat; }
+@media (max-width: 760px), (max-aspect-ratio: 96/100) {
+  .assembly-progress { right: var(--edge); }
+  .assembly-intro { transition: opacity .45s; }
+  .assembly-intro h2 { font-size: min(9.4vw,8svh); }
+  [data-entered]:not([data-still]) .assembly-intro { opacity: 0; }
+  .assembly-steps { bottom: calc(var(--edge) + 22px); gap: 2px; }
+  .assembly-steps button { min-height: clamp(31px,4.8svh,42px); }
+  .assembly-name { font-size: clamp(22px,3.25svh,32px); }
+  .assembly-result, .assembly-finale, .assembly-quote { left: var(--edge); justify-items: center; text-align: center; }
+  .assembly-result, .assembly-finale { bottom: auto; top: clamp(26px,6svh,78px); }
+  .assembly-result p { display: none; }
+  .assembly-result strong, .assembly-finale strong { font-size: min(12vw,8svh); }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .assortment-stage { --edge: 14px; padding-top: 12px; }
+  .assembly-intro h2 { font-size: min(4.8vw,7.3svh); margin-top: 4px; }
+  .assembly-steps { gap: 0; bottom: 23px; }
+  .assembly-steps button { min-height: 24px; }
+  .assembly-name { font-size: min(5svh,3vw); }
+  .assembly-desc { display: none; }
+}
+
+.assembly-result { text-shadow: 0 2px 6px #061b38; }
+.assembly-result strong {
+  paint-order: stroke fill;
+  -webkit-text-stroke: .085em var(--topas-navy);
+}
+@media (max-width: 760px), (max-aspect-ratio: 96/100) {
+  [data-still] .assembly-view {
+    background-size: min(190vw, 116svh) auto;
+    background-position: calc(50% - min(25vw, 15svh)) 50%;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .assembly-result, .assembly-finale { left: auto; right: var(--edge); top: 12px; bottom: auto; justify-items: end; }
+  .assembly-result strong, .assembly-finale strong { font-size: min(6vw,9svh); }
+  .assembly-quote { left: auto; bottom: 26px; }
+  .assembly-quote button { min-height: 38px; padding: 8px 14px; }
+}
+
+/* Keep the outgoing caption clear of the quote action, even on fast scrubs. */
+[data-complete] .assembly-result { transition-duration: .18s; }
+[data-complete]:not([data-still]) .assembly-quote { transition-delay: .19s; }
+.assembly-summary { display: none; }
+[data-still] .assembly-summary {
+  display: block;
+  position: absolute;
+  bottom: calc(var(--edge) + 32px);
+  left: var(--edge);
+  max-width: min(34vw, 33ch);
+  font-size: clamp(17px, 1.5vw, 25px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+@media (max-width: 760px), (max-aspect-ratio: 96/100) {
+  [data-still] .assembly-summary {
+    right: var(--edge);
+    max-width: none;
+    bottom: calc(var(--edge) + 103px);
+    text-align: center;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  [data-still] .assembly-summary {
+    font-size: 14px;
+    max-width: 32vw;
+    text-align: left;
+    bottom: 16px;
+  }
+}

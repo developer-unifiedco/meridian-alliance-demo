@@ -1,4 +1,6 @@
+@layer ui-sdk;
 @import "tailwindcss";
+@import "./motion/styles.css";
 
 @font-face { font-family: Poppins; src: url("assets/fonts/poppins-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Poppins; src: url("assets/fonts/poppins-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
@@ -142,54 +144,9 @@ h1, h2 { text-wrap: balance; }
 .mega-tile:focus-visible .mega-cta { background: var(--color-gold); color: var(--color-navy); transition: none; }
 .quote-trigger { position: relative; }
 .quote-trigger #quote-count, .count-badge { display: grid; position: absolute; top: 2px; right: 0; min-width: 17px; height: 17px; padding-inline: 3px; place-items: center; border-radius: 10px; background: var(--color-navy); color: white; font-size: 10px; line-height: 1; }
-.mobile-dock { display: none; }
+.mobile-menu-toggle { display: none; }
+#main { scroll-margin-top: var(--motion-header); }
 
-.home-hero { padding-block: 20px; }
-.hero-layout { position: relative; container-type: inline-size; aspect-ratio: 1920 / 700; overflow: hidden; border-radius: 16px; isolation: isolate; background: radial-gradient(ellipse at 74% 52%, #234b70 0, #162f54 37%, #101833 100%); color: white; box-shadow: 0 8px 27px #1530501a; }
-.hero-sparkles { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .76; background:
-  radial-gradient(circle at 2% 23%, #ffe5a8 0 1px, transparent 3px),
-  radial-gradient(circle at 2.7% 94%, #fff4cf 0 1px, transparent 3px),
-  radial-gradient(circle at 4.8% 35%, #f2e7ce 0 1px, transparent 4px),
-  radial-gradient(circle at 11% 70%, #ffe5aa 0 1px, transparent 3px),
-  radial-gradient(circle at 14% 50%, #fff1cb 0 1px, transparent 3px),
-  radial-gradient(circle at 17% 86%, #e0c990 0 1px, transparent 4px),
-  radial-gradient(circle at 21% 7%, #eee9dc 0 1px, transparent 3px),
-  radial-gradient(circle at 26% 66%, #fff1d5 0 1px, transparent 3px),
-  radial-gradient(circle at 32% 30%, #fff1d5 0 1px, transparent 3px),
-  radial-gradient(circle at 35% 56%, #ffe6ae 0 2px, transparent 5px),
-  radial-gradient(circle at 38% 15%, #e3c587 0 1px, transparent 3px),
-  radial-gradient(circle at 39% 85%, #fff2d4 0 2px, transparent 5px),
-  radial-gradient(circle at 43% 28%, #fff5e3 0 1px, transparent 4px),
-  radial-gradient(circle at 47% 64%, #fcf2de 0 2px, transparent 5px),
-  radial-gradient(circle at 48% 92%, #f4d898 0 1px, transparent 3px),
-  radial-gradient(circle at 55% 21%, #fff1c8 0 1px, transparent 3px),
-  radial-gradient(circle at 58% 2%, #ece7d9 0 2px, transparent 5px),
-  radial-gradient(circle at 60% 72%, #fff0d1 0 1px, transparent 4px),
-  radial-gradient(circle at 66% 8%, #fff2cd 0 1px, transparent 3px),
-  radial-gradient(circle at 69% 69%, #f6e4b8 0 1px, transparent 3px),
-  radial-gradient(circle at 74% 73%, #ffedc0 0 1px, transparent 4px),
-  radial-gradient(circle at 78% 58%, #fff0d2 0 1px, transparent 3px),
-  radial-gradient(circle at 81% 35%, #f8e0ae 0 1px, transparent 4px),
-  radial-gradient(circle at 85% 88%, #eee4cb 0 1px, transparent 4px),
-  radial-gradient(circle at 90% 65%, #fff5d8 0 1px, transparent 3px),
-  radial-gradient(circle at 94% 6%, #fff1cd 0 1px, transparent 4px),
-  radial-gradient(circle at 96% 61%, #fff6e2 0 2px, transparent 5px),
-  radial-gradient(circle at 97% 90%, #eddbb6 0 1px, transparent 4px);
-}
-.hero-message { position: relative; z-index: 1; height: 100%; padding: 4% 0 0 7.3%; }
-.hero-brand { font-size: clamp(11px, 1.13vw, 16px); font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
-.hero-badge { display: table; margin-top: 20px; padding: 5px 15px; border-radius: 50px; background: var(--color-gold); color: #142b4d; font-size: clamp(9px, .95vw, 14px); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.hero-message h1 { margin-top: 13px; font-size: clamp(50px, 6.55vw, 98px); font-weight: 900; letter-spacing: -.027em; line-height: .87; text-transform: uppercase; }
-.hero-message h1 span { color: transparent; -webkit-text-stroke: .048em #f2cd51; }
-.hero-copy { margin-top: 21px; font-size: clamp(16px, 1.91vw, 28px); font-weight: 700; letter-spacing: -.025em; line-height: 1.2; }
-.hero-actions { display: flex; align-items: center; gap: 18px; margin-top: 23px; }
-.hero-actions .button { min-height: 54px; padding: 8px 13px 8px 24px; gap: 10px; font-size: 16px; box-shadow: 0 6px 14px #09162e55; }
-.hero-actions .button span { display: grid; width: 30px; height: 30px; place-items: center; background: white; border-radius: 50%; }
-.hero-actions .button .icon { width: 16px; height: 16px; }
-.hero-trade { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; border: 1px solid #ffffff75; padding: 0 16px; border-radius: 50px; font-size: 13px; font-weight: 700; }
-.hero-trade::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #f2cd51; }
-.hero-message :focus-visible { outline-color: white; }
-.hero-photo { position: absolute; inset: 10% 6% auto auto; width: 39%; height: 80%; object-fit: contain; object-position: center; filter: drop-shadow(0 10px 15px #0c142f5c); }
 .product-section { min-height: 700px; padding-top: 100px; padding-right: 0; }
 .product-section:first-child { min-height: 613px; padding-top: 20px; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 35px; }
@@ -238,10 +195,6 @@ h1, h2 { text-wrap: balance; }
 .feature-formats a { display: grid; min-width: 70px; min-height: 72px; justify-items: center; gap: 2px; font-size: 12px; color: var(--color-navy); }
 .feature-formats img { width: 54px; height: 54px; padding: 5px; border-radius: 50%; border: 1px solid #957d3e; background: #fbf0d2; object-fit: contain; mix-blend-mode: multiply; }
 
-.about { min-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; }
-.about h2 { font-size: 40px; font-weight: 700; letter-spacing: -.025em; }
-.about p { max-width: 530px; font-size: 15px; line-height: 1.55; }
-.about .button { min-height: 54px; padding-inline: 23px; }
 .brand-strip { min-height: 142px; display: flex; flex-wrap: wrap; justify-content: space-around; align-items: center; gap: 10px 20px; text-align: center; }
 .brand-strip a { display: grid; min-height: 44px; place-items: center; color: var(--color-navy); font-size: clamp(14px, 2vw, 25px); font-weight: 900; }
 .brand-strip a:nth-child(even) { color: #775908; }
@@ -347,10 +300,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .header-logo .logo-wordmark { width: 107px; height: 10px; }
   .main-nav { gap: 12px; font-size: 12px; }
   .header-actions > [data-open="search"] { margin-right: 0; }
-  .hero-badge { margin-top: 13px; }
-  .hero-message h1 { margin-top: 1cqw; font-size: 7cqw; }
-  .hero-copy { margin-top: 1.2cqw; font-size: 2cqw; }
-  .hero-actions { margin-top: 1.2cqw; }
 }
 @media (min-width: 991px) and (max-width: 1130px) {
   :root { --side: 24px; }
@@ -365,7 +314,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 990px) {
   :root { --side: 24px; }
-  body { padding-bottom: 52px; }
+  .mobile-menu-toggle { display: inline-grid; }
   .main-nav, .contact-icon, .market-picker { display: none; }
   .wholesale-picker { position: static; margin-inline-end: 2px; }
   .wholesale-popover { inset: calc(100% + 8px) 12px auto; width: auto; }
@@ -374,16 +323,9 @@ body:has(dialog[open]) { overflow: hidden; }
   .header-logo .logo-symbol { width: 35px; height: 22px; }
   .header-logo .logo-wordmark { width: 113px; height: 10px; }
   .header-actions .icon-button { width: 40px; flex-basis: 40px; }
-  .hero-actions .button { min-height: 44px; padding: 6px 9px 6px 14px; font-size: 13px; }
-  .hero-actions .button span { width: 24px; height: 24px; }
-  .hero-trade { min-height: 32px; font-size: 10px; padding-inline: 8px; }
   .product-section { min-height: 630px; }
   .product-rail { grid-auto-columns: calc((100% - 50px) / 3.1); gap: 14px; }
   .feature-copy { padding-inline: 56px; }
-  .mobile-dock { position: fixed; inset: auto 0 0; z-index: 7; display: grid; grid-template-columns: repeat(4, 1fr); min-height: 52px; padding-bottom: env(safe-area-inset-bottom); background: #f7e9bd; color: #171f30; }
-  .mobile-dock > * { display: flex; min-height: 52px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; }
-  .mobile-dock .icon { width: 18px; height: 18px; }
-  .mobile-dock .count-badge { left: 50%; right: auto; transform: translateX(-50%); background: #826008; }
 }
 @media (max-width: 749px) {
   :root { --side: 16px; }
@@ -394,23 +336,9 @@ body:has(dialog[open]) { overflow: hidden; }
   .header-main { min-height: 60px; padding-left: 7px; padding-right: 4px; }
   .header-logo .logo-symbol { width: 28px; height: 19px; }
   .header-logo .logo-wordmark { width: 85px; height: 8px; }
-  .header-wholesale { min-height: 34px; gap: 4px; padding-inline: 10px; font-size: 11px; }
+  .header-wholesale { position: relative; min-height: 34px; gap: 4px; padding-inline: 10px; font-size: 11px; }
+  .header-wholesale::after { content: ""; position: absolute; inset: -5px 0; }
   .header-wholesale .icon { width: 12px; height: 12px; }
-  .home-hero { padding-inline: 12px; }
-  .hero-layout { aspect-ratio: 4 / 5; }
-  .hero-message { padding: 8.7% 9% 0 8.2%; }
-  .hero-brand { font-size: clamp(9px, 2.45vw, 13px); }
-  .hero-badge { margin-top: 8px; font-size: clamp(8px, 2.25vw, 12px); padding: 3px 9px; }
-  .hero-message h1 { margin-top: 9px; font-size: clamp(40px, 13.34vw, 82px); line-height: .88; }
-  .hero-copy { margin-top: 12px; font-size: clamp(14px, 4.1vw, 22px); line-height: 1.2; }
-  .hero-actions { position: absolute; left: 8.2%; bottom: 5.7%; margin: 0; gap: 8px; }
-  .hero-actions .button { min-height: 35px; font-size: 11px; }
-  .hero-actions .button, .header-wholesale { position: relative; }
-  .hero-actions .button::after, .header-wholesale::after { content: ""; position: absolute; inset: -5px 0; }
-  .hero-actions .button span { width: 20px; height: 20px; }
-  .hero-actions .button .icon { width: 12px; height: 12px; }
-  .hero-trade { display: none; }
-  .hero-photo { inset: 54% 7% auto auto; width: 86%; height: 34%; }
   .product-section { min-height: 568px; padding-top: 70px; }
   .product-section:first-child { min-height: 524px; }
   .section-heading { gap: 8px; margin-bottom: 15px; }
@@ -431,9 +359,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .feature > img { min-height: 0; height: 600px; }
   .feature-formats { justify-content: center; gap: 9px; padding-top: 30px; }
   .feature-formats a { min-width: 55px; font-size: 10px; }
-  .about { min-height: 315px; gap: 14px; }
-  .about h2 { font-size: 24px; }
-  .about p { font-size: 14px; }
   .brand-strip { min-height: 142px; }
   .faq { min-height: 627px; padding-block: 49px 126px; }
   .faq .section-heading { justify-content: space-between; margin-bottom: 20px; }
@@ -448,6 +373,9 @@ body:has(dialog[open]) { overflow: hidden; }
   .footer-main > div:not(.footer-brand) a { font-size: 12px; }
   .footer-bottom { font-size: 11px; }
   .quote-sheet { width: 100%; }
+}
+@media (max-width: 365px) {
+  .wholesale-picker { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .001ms !important; animation-duration: .001ms !important; }
